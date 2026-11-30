@@ -28,3 +28,12 @@ Proyecto de referencia para autenticación, administración de usuarios y autori
 - **Orden de listados.** Usa un valor como `sort=createdAt,desc` o deja el parámetro vacío. La guía del backend enumera los campos permitidos en cada listado.
 
 Mantén las credenciales, los tokens y el archivo `security_template/.env` fuera del control de versiones.
+
+---
+## 👨‍💻 Autor
+
+**Ing. Cristian Díaz**
+
+<p align="center">
+  <img width="300" src="https://i.imgur.com/a7YBcsp.png">
+</p>

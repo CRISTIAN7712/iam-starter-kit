@@ -34,11 +34,3 @@ El segundo comando compara los 50 contratos del frontend con el OpenAPI de la AP
 - [Trazabilidad de las 50 operaciones](docs/trazabilidad.md)
 - [Validación y límites](docs/validacion.md)
 
----
-## 👨‍💻 Autor
-
-**Ing. Cristian Díaz**
-
-<p align="center">
-  <img width="300" src="https://i.imgur.com/a7YBcsp.png">
-</p>
