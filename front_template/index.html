@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Control de acceso</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main id="login-view" class="login-layout">
+    <aside class="login-brand">
+      <div class="brand"><span class="mark" aria-hidden="true">CA</span><span>Control de acceso</span></div>
+      <div class="login-message">
+        <p class="login-context">Portal de seguridad</p>
+        <p class="login-display">Identidad y<br>control de acceso</p>
+      </div>
+      <div class="identity-graphic" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    </aside>
+    <section class="login-panel" aria-labelledby="login-title">
+      <div class="login-card">
+        <div class="brand mobile-brand"><span class="mark" aria-hidden="true">CA</span><span>Control de acceso</span></div>
+        <h1 id="login-title">Iniciar sesión</h1>
+        <p>Usa las credenciales de tu cuenta.</p>
+        <form id="login-form" method="post">
+          <label>Usuario o correo electrónico<input name="identifier" autocomplete="username" maxlength="254" required></label>
+          <div>
+            <label for="login-password">Contraseña</label>
+            <div class="password-wrap">
+              <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="72" aria-describedby="caps-warning" required>
+              <button id="login-toggle" class="button secondary" type="button" aria-pressed="false" aria-controls="login-password">Mostrar</button>
+            </div>
+            <p id="caps-warning" class="help" role="status" hidden>Bloqueo de mayúsculas activado.</p>
+          </div>
+          <button class="button primary" type="submit">Entrar</button>
+          <p id="login-error" class="notice" role="alert" hidden></p>
+        </form>
+        <p class="login-help">Si necesitas una cuenta, contacta a tu administrador.</p>
+      </div>
+    </section>
+  </main>
+  <div id="workspace" class="workspace" hidden>
+    <button class="skip" id="skip-content" type="button">Saltar al contenido</button>
+    <aside id="sidebar" class="sidebar" aria-label="Barra lateral">
+      <div class="brand"><span class="mark" aria-hidden="true">CA</span><span>Control de acceso</span></div>
+      <nav id="navigation" aria-label="Módulos"></nav>
+      <div class="sidebar-bottom">
+        <button id="collapse-sidebar" class="nav-button desktop-menu" type="button" aria-label="Contraer menú" title="Contraer menú"><span>Contraer menú</span></button>
+      </div>
+    </aside>
+    <button id="sidebar-cover" class="sidebar-cover" type="button" tabindex="-1" aria-hidden="true"></button>
+    <main class="content">
+      <header class="topbar">
+        <div class="topbar-title">
+          <button id="menu-toggle" class="button ghost icon-button mobile-menu" type="button" aria-label="Menú" aria-controls="sidebar" aria-expanded="false"></button>
+          <nav class="breadcrumb" aria-label="Ubicación"><strong id="breadcrumb">Resumen</strong></nav>
+        </div>
+        <div class="topbar-actions">
+          <button id="search-toggle" class="button secondary search-trigger" type="button" aria-label="Buscar acciones" aria-haspopup="dialog"><span>Buscar</span><kbd>Ctrl K</kbd></button>
+          <label class="theme-label"><span class="sr-only">Tema</span><select id="theme-toggle" aria-label="Tema"><option value="system">Sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label>
+          <button id="account-menu" class="button account-trigger" type="button" title="Menú de cuenta" aria-label="Menú de cuenta" aria-expanded="false"><span class="avatar" id="initials" aria-hidden="true"></span></button>
+        </div>
+      </header>
+      <div id="main-content" class="stage" tabindex="-1"></div>
+      <div id="feedback" class="notice toast" role="status" hidden></div>
+    </main>
+  </div>
+  <dialog id="detail-drawer" class="drawer" aria-labelledby="drawer-title"></dialog>
+  <dialog id="confirm-dialog" class="dialog-small" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <form method="dialog" class="form-stack">
+      <h2 id="confirm-title">Confirmar acción</h2>
+      <p id="confirm-message"></p>
+      <div class="actions"><button value="cancel" class="button secondary" autofocus>Cancelar</button><button value="confirm" class="button danger">Confirmar</button></div>
+    </form>
+  </dialog>
+  <dialog id="command-dialog" class="dialog-medium command-dialog" aria-labelledby="command-title">
+    <form method="dialog"><div class="dialog-heading"><h2 id="command-title">Buscar acciones</h2><button class="button ghost" value="cancel">Cerrar</button></div></form>
+    <label for="command-input">Módulo, acción o nombre</label>
+    <input id="command-input" type="search" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="command-results" placeholder="Ej. usuarios">
+    <div id="command-results" class="command-results" role="listbox" aria-label="Acciones disponibles"></div>
+  </dialog>
+</body>
+</html>
